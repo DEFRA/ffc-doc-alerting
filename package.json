@@ -10,9 +10,8 @@
     "test:watch": "jest --coverage=false --onlyChanged --watch --runInBand",
     "test:lint": "eslint",
     "test:lint:fix": "eslint --fix",
-    "test:debug": "node --inspect-brk=0.0.0.0 ./node_modules/jest/bin/jest.js --coverage=false --onlyChanged --watch --runInBand --no-cache",
-    "start:watch": "nodemon --inspect=0.0.0.0 --ext js --legacy-watch app/index.js",
-    "start:debug": "nodemon --inspect-brk=0.0.0.0 --ext js --legacy-watch app/index.js",
+    "start:watch": "npm-run-all --parallel build:watch start:server:watch",
+    "start:server:watch": "node --watch-path=app --watch-path=package.json --watch-preserve-output app/index.js",
     "prepare": "husky"
   },
   "author": "Defra",
@@ -32,16 +31,15 @@
     "notifications-node-client": "8.3.2"
   },
   "devDependencies": {
-    "eslint": "9.39.1",
+    "eslint": "10.17.0",
     "husky": "9.1.7",
     "jest": "29.6.4",
     "jest-junit": "17.0.0",
-    "neostandard": "0.12.2",
-    "nodemon": "3.0.1"
+    "neostandard": "0.14.2"
   },
-  "nodemonConfig": {
-    "ignore": [
-      "**/test-output/**"
-    ]
+  "overrides": {
+    "@azure/monitor-opentelemetry": {
+      "@opentelemetry/instrumentation-http": "0.222.0"
+    }
   }
 }

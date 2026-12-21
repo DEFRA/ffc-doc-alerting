@@ -7,8 +7,6 @@ services:
       target: development
     image: ffc-doc-alerting-development
     container_name: ffc-doc-alerting-development
-    ports:
-      - "9429:9229"
     volumes:
       - ./app:/home/node/app
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
