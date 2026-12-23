@@ -5,6 +5,10 @@ services:
       target: production
     image: ffc-doc-alerting
     container_name: ffc-doc-alerting
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-doc-alerting-local
       APPINSIGHTS_CONNECTIONSTRING: ${APPINSIGHTS_CONNECTIONSTRING}
